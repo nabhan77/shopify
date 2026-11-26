@@ -16,7 +16,10 @@ const productSlice=createSlice({
         error:""
     },reducers:{
         searchProduct: (state, action) => {
-            state.allProducts =state.dummyProducts.filter(item=>item.title.toLowerCase().includes(action.payload.toLowerCase())) 
+            const searchValue = action.payload.toLowerCase().trim()
+
+    state.allProducts = state.dummyProducts.filter(item =>
+        item.title.toLowerCase().includes(searchValue) )
         }
     },
     extraReducers:(builder)=>{

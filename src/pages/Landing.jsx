@@ -14,12 +14,16 @@ function Landing() {
   let cardPerPage=8
   let endingIndex=currentPage*cardPerPage
   let startingIndex=endingIndex-cardPerPage
-  if(startingIndex>allProducts.length){
-    setcurrentPage(1)
-
-  }
-
   let currentProduct=allProducts.slice(startingIndex,endingIndex)
+
+  useEffect(() => {
+    const totalPages = Math.ceil(allProducts.length / cardPerPage)
+
+    if (currentPage > totalPages && currentPage !== 1) {
+        setcurrentPage(1)
+    }
+}, [allProducts, currentPage])
+
 
   const dispatch = useDispatch()
   useEffect(() => {
@@ -43,7 +47,7 @@ function Landing() {
                 <>
                 {
                   currentProduct?.map(pro => (
-                  <Col lg={3} md={4} sm={6} className='mt-3'>
+                  <Col key={pro.id} lg={3} md={4} sm={6} className='mt-3'>
                     <Card style={{ width: '18rem' }} className='p-2 rounded shadow'>
                       <Card.Img variant="top" src={pro?.thumbnail} />
                       <Card.Body className='text-center'>
